@@ -47,6 +47,32 @@
   --muted: 160 192 177;
   background-color: rgb(var(--surface));
 }
+[data-theme='pro'] {
+  --bg: 114 0 38;
+  --surface: 79 0 11;
+  --raised: 111 19 34;
+  --line: 142 44 66;
+  --ink: 255 155 84;
+  --muted: 231 130 82;
+  --accent: 255 155 84;
+  --accent-ink: 79 0 11;
+  --income: 82 211 135;
+  --expense: 255 111 104;
+  --warn: 255 196 85;
+  --shadow: 45 0 15;
+  color-scheme: dark;
+}
+[data-theme='pro'] .sidebar-panel {
+  --surface: 114 0 38;
+  --raised: 132 26 52;
+  --line: 160 55 77;
+  --ink: 255 155 84;
+  --muted: 231 130 82;
+  background-color: rgb(var(--surface));
+}
+[data-theme='pro'] .app-header {
+  background-color: rgb(var(--bg));
+}
 
 html, body, #root { min-height: 100%; }
 body {
@@ -84,6 +110,11 @@ body {
   background:
     radial-gradient(60rem 30rem at 85% -10%, rgb(243 141 253 / 0.10), transparent 60%),
     radial-gradient(40rem 30rem at -10% 110%, rgb(243 141 253 / 0.06), transparent 60%);
+}
+[data-theme='pro'] .app-glow::before {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(255 155 84 / 0.1), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 110%, rgb(255 155 84 / 0.06), transparent 60%);
 }
 
 @media (prefers-reduced-motion: reduce) {

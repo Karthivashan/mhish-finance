@@ -67,7 +67,7 @@ export default function AppShell() {
       )}
 
       <div className={`relative z-10 transition-[padding] duration-300 ${collapsed ? 'lg:pl-[84px]' : 'lg:pl-[264px]'}`}>
-        <header className="sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-line/50 bg-bg/75 px-4 backdrop-blur-xl sm:px-6 lg:px-10">
+        <header className="app-header sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-line/50 bg-bg/75 px-4 backdrop-blur-xl sm:px-6 lg:px-10">
           <button type="button" className="btn-icon lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu" aria-expanded={drawer}><Menu size={19} /></button>
           <Link to="/" className="lg:hidden" aria-label="Mhish home"><Logo size={30} /></Link>
           <p className="hidden text-sm font-semibold text-muted md:block">Money Handler for Income, Savings and Holdings</p>

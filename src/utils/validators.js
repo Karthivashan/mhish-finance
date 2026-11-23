@@ -118,7 +118,7 @@ export function sanitizePreferences(raw) {
   const p = isObj(raw) ? raw : {};
   const bool = (v, d) => (typeof v === 'boolean' ? v : d);
   return {
-    theme: p.theme === 'light' ? 'light' : 'dark',
+    theme: ['light', 'dark', 'pro'].includes(p.theme) ? p.theme : 'dark',
     currency: 'INR',
     dateFormat: DATE_FORMAT_OPTIONS.some((o) => o.value === p.dateFormat) ? p.dateFormat : DEFAULT_PREFERENCES.dateFormat,
     sidebarCollapsed: bool(p.sidebarCollapsed, false),

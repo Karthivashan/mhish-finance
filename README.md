@@ -3,7 +3,7 @@
 A premium, fully responsive personal finance app built with **React + Vite + Tailwind CSS**.
 The app requires Google sign-in and syncs finance data to Google Drive's private app-data area, with a browser cache for fast access.
 
-Palette: forest `#0B3D2E` · leaf `#00A651` · cream `#F7F4ED`, with independently designed light and dark themes.
+Palette: forest `#0B3D2E` · leaf `#00A651` · cream `#F7F4ED`, with light, dark and Pro themes. Pro mode uses a burgundy background (`#720026`), burgundy cards (`#4f000b`) and orange primary text (`#ff9b54`).
 
 ## Features
 - **Overview** – balance, income, expenses, savings (with month-over-month change), income-vs-expense bars, expense donut, spending trend, top categories, recent transactions, month/year selector.

@@ -160,6 +160,7 @@ test('storage sanitisers repair or drop bad data', () => {
   assert.equal(clean[1].amount, 12.35);
   assert.equal(sanitizeCategories(null, DEFAULT_CATEGORIES).length, 5);
   assert.equal(sanitizePreferences({ theme: 'weird', dateFormat: 'zzz' }).theme, 'dark');
+  assert.equal(sanitizePreferences({ theme: 'pro' }).theme, 'pro');
   assert.equal(sanitizePreferences({ dateFormat: 'zzz' }).dateFormat, 'dd MMM yyyy');
 });
 
