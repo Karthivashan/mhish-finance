@@ -27,6 +27,7 @@ export const DEFAULT_CATEGORIES = [
   { id: 'cat-daily', name: 'Daily', type: 'expense', icon: 'Coffee', color: '#F2B84B', isDefault: true },
   { id: 'cat-shopping', name: 'Shopping', type: 'expense', icon: 'ShoppingBag', color: '#E86F9A', isDefault: true },
   { id: 'cat-petrol', name: 'Petrol', type: 'expense', icon: 'Fuel', color: '#F0794A', isDefault: true },
+  { id: 'cat-other-expense', name: 'Others', type: 'expense', icon: 'Tag', color: '#8B9BB4', isDefault: true },
 ];
 
 export function createCategory({ name, type, icon, color }) {

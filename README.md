@@ -8,6 +8,7 @@ Palette: forest `#0B3D2E` · leaf `#00A651` · cream `#F7F4ED`, with light, dark
 ## Features
 - **Overview** – balance, income, expenses, savings (with month-over-month change), income-vs-expense bars, expense donut, spending trend, top categories, recent transactions, month/year selector.
 - **Spend** – Income / Expenses tabs, full-screen transaction entry with an INR calculator keypad, note and date controls, icon-based category grid with inline "Add new", search, edit, and delete with confirmation.
+- **SMS Transaction Sync** – paste bank SMS messages for local debit/credit detection, review/edit extracted details, flag duplicates, and confirm transactions into the ledger.
 - **Insights** – category ranking, distribution donut, income vs. expense, spending trend (6/12 months), highest category, month-over-month comparison — all computed from stored transactions.
 - **Budgets** – per-category monthly limits, progress bars, 80% / 100% thresholds, in-app alerts.
 - **Categories** – create, rename, recolour, re-icon; defaults are protected; deleting a category in use asks to reassign or delete its transactions.
@@ -46,6 +47,7 @@ CLI alternative: `npx vercel --prod`.
 ## Notes on data
 The synced copy lives in Google Drive's hidden app-data area. This browser also keeps a local cache; clearing site data does not delete the Drive copy. Data is loaded at sign-in and saved to Drive as it changes. Export a JSON backup regularly as an independent copy. If Drive sync fails, the app shows a retry status; changes made while offline remain in the browser until you retry sync.
 Dates are stored as plain `yyyy-MM-dd` strings and months as `yyyy-MM`, so there is no timezone date shifting.
+SMS transaction sync currently uses user-pasted message text in the browser; it does not read the device inbox. This Vite web app is not an Expo/React Native project. Automatic Android SMS access would require a separately developed native Android module/app, an Android native build, explicit `READ_SMS` or `RECEIVE_SMS` runtime permission, and Google Play policy eligibility. iOS and web inbox reading are not supported.
 
 ## Structure
 `src/context` (AppContext reducer, ThemeContext) · `src/services` (storage, transactions, categories, budgets, export, demo data) · `src/utils` (calculations, currency, dates) · `src/components` · `src/pages`.

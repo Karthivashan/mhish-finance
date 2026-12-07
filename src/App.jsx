@@ -9,6 +9,7 @@ const Insights = lazy(() => import('./pages/Insights'));
 const Budgets = lazy(() => import('./pages/Budgets'));
 const Categories = lazy(() => import('./pages/Categories'));
 const Profile = lazy(() => import('./pages/Profile'));
+const SmsTransactionSync = lazy(() => import('./pages/SmsTransactionSync'));
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="spend" element={<Spend />} />
           <Route path="spend/new/:type" element={<TransactionForm />} />
           <Route path="spend/edit/:id" element={<TransactionForm />} />
+          <Route path="sms-sync" element={<SmsTransactionSync />} />
           <Route path="insights" element={<Insights />} />
           <Route path="budgets" element={<Budgets />} />
           <Route path="categories" element={<Categories />} />

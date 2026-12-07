@@ -1,7 +1,10 @@
 import { isValidISODate } from '../utils/dateUtils';
 import { uid } from './storageService';
 
-export function createTransaction({ type, amount, description, date, categoryId, isDemo = false }) {
+export function createTransaction({
+  type, amount, description, date, categoryId, isDemo = false,
+  source, referenceId, accountName, smsTime,
+}) {
   const now = new Date().toISOString();
   return {
     id: uid('tx'),
@@ -13,6 +16,12 @@ export function createTransaction({ type, amount, description, date, categoryId,
     createdAt: now,
     updatedAt: now,
     ...(isDemo ? { isDemo: true } : {}),
+    ...(source === 'sms' ? {
+      source,
+      ...(referenceId ? { referenceId: String(referenceId).trim() } : {}),
+      ...(accountName ? { accountName: String(accountName).trim() } : {}),
+      ...(smsTime ? { smsTime: String(smsTime).trim() } : {}),
+    } : {}),
   };
 }
 

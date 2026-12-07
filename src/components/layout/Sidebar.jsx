@@ -1,4 +1,4 @@
-import { ArrowLeftRight, BarChart3, LayoutDashboard, PanelLeftClose, PanelLeftOpen, Tags, Target, UserCog } from 'lucide-react';
+import { ArrowLeftRight, BarChart3, LayoutDashboard, MessageSquareText, PanelLeftClose, PanelLeftOpen, Tags, Target, UserCog } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import Avatar from '../ui/Avatar';
@@ -8,6 +8,7 @@ import { ThemeSegmented } from './ThemeToggle';
 export const NAV = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/spend', label: 'Spend', icon: ArrowLeftRight },
+  { to: '/sms-sync', label: 'SMS Transaction Sync', icon: MessageSquareText },
   { to: '/insights', label: 'Insights', icon: BarChart3 },
   { to: '/budgets', label: 'Budgets', icon: Target },
   { to: '/categories', label: 'Categories', icon: Tags },
