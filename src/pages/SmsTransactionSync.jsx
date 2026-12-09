@@ -1,4 +1,4 @@
-import { AlertCircle, Check, Clock3, Info, MessageSquareText, Smartphone } from 'lucide-react';
+import { AlertCircle, Check, Clock3, Info, MessageSquareText, Smartphone, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import PageHeader from '../components/ui/PageHeader';
 import { useApp } from '../context/AppContext';
@@ -97,6 +97,11 @@ export default function SmsTransactionSync() {
   };
 
   const pendingCount = reviewRows.filter((candidate) => candidate.currentStatus === 'pending' && !candidate.validationError).length;
+  const syncedCount = candidates.filter((candidate) => candidate.synced).length;
+
+  const clearSynced = () => {
+    setCandidates((current) => current.filter((candidate) => !candidate.synced));
+  };
 
   return (
     <div className="space-y-6">
@@ -148,9 +153,6 @@ export default function SmsTransactionSync() {
             <h2 className="font-bold">Review detected messages</h2>
             <p className="mt-1 text-sm text-muted">Check the extracted details and category before adding them.</p>
           </div>
-          <button type="button" className="btn-primary" onClick={confirmPending} disabled={!pendingCount}>
-            <Check size={17} />Confirm {pendingCount} pending
-          </button>
         </div>
 
         {reviewRows.length === 0 ? (
@@ -221,6 +223,14 @@ export default function SmsTransactionSync() {
             })}
           </div>
         )}
+        <div className="flex flex-col-reverse gap-3 border-t border-line/60 p-5 sm:flex-row sm:justify-end sm:p-6">
+          <button type="button" className="btn-ghost" onClick={clearSynced} disabled={!syncedCount}>
+            <Trash2 size={17} />Clear added
+          </button>
+          <button type="button" className="btn-primary" onClick={confirmPending} disabled={!pendingCount}>
+            <Check size={17} />Confirm {pendingCount} pending
+          </button>
+        </div>
       </section>
     </div>
   );
